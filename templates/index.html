@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>NeuroSupport AI Terminal</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&family=JetBrains+Mono:wght@400;600&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+background:#05070d;
+font-family:'Inter',sans-serif;
+color:white;
+height:100vh;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+body::before{
+content:"";
+position:fixed;
+inset:0;
+background:
+linear-gradient(rgba(0,255,200,.06) 1px, transparent 1px),
+linear-gradient(90deg, rgba(0,255,200,.06) 1px, transparent 1px);
+background-size:70px 70px;
+animation:gridMove 18s linear infinite;
+z-index:-1;
+}
+@keyframes gridMove{
+from{transform:translateY(0)}
+to{transform:translateY(70px)}
+}
+
+.card{
+background:rgba(255,255,255,0.05);
+padding:60px;
+border-radius:22px;
+border:1px solid rgba(0,255,200,.3);
+box-shadow:0 0 60px rgba(0,255,200,.25);
+text-align:center;
+width:600px;
+}
+
+.title{
+font-family:'Space Grotesk';
+font-size:44px;
+margin-bottom:10px;
+background:linear-gradient(90deg,#00ffc6,#00aaff);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.subtitle{
+color:#6ea8c7;
+margin-bottom:30px;
+}
+
+.upload-box{
+margin-top:20px;
+}
+
+input[type=file]{
+display:none;
+}
+
+.label{
+display:inline-block;
+padding:14px 30px;
+border-radius:12px;
+border:1px solid #00ffc6;
+cursor:pointer;
+color:#00ffc6;
+font-family:'JetBrains Mono';
+box-shadow:0 0 20px rgba(0,255,200,.3);
+transition:.3s;
+}
+
+.label:hover{
+background:rgba(0,255,200,.15);
+box-shadow:0 0 40px rgba(0,255,200,.7);
+}
+
+.file-status{
+margin-top:15px;
+font-family:'JetBrains Mono';
+color:#ff4d6d;
+}
+
+.file-status.ok{
+color:#00ff9f;
+}
+
+button{
+margin-top:25px;
+padding:16px 40px;
+border:none;
+border-radius:14px;
+background:linear-gradient(90deg,#00ffc6,#00aaff);
+font-size:16px;
+font-weight:bold;
+cursor:pointer;
+box-shadow:0 0 30px rgba(0,255,200,.6);
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.07);
+box-shadow:0 0 60px rgba(0,255,200,1);
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<div class="title">NeuroSupport AI</div>
+<div class="subtitle">Autonomous Customer Intelligence Engine</div>
+
+<form action="/upload" method="post" enctype="multipart/form-data">
+
+<div class="upload-box">
+
+<label class="label">
+<input type="file" name="file" id="fileInput" required onchange="showFile()">
+📂 Select Support Tickets CSV
+</label>
+
+<div id="status" class="file-status">No file selected</div>
+
+<button type="submit">🚀 Launch AI Analysis</button>
+
+</div>
+
+</form>
+</div>
+
+<script>
+function showFile(){
+let f=document.getElementById("fileInput").files[0];
+let status=document.getElementById("status");
+
+if(f){
+status.innerHTML="Dataset loaded: "+f.name+" ✔";
+status.classList.add("ok");
+}
+}
+</script>
+
+</body>
+</html>
